@@ -88,6 +88,14 @@
 ### 📃 1 Cycle Result
 > Linear Regression 선형 회귀 모델을 제외한 나머지 회귀모델들의 성능이 매우 높은 것을 알 수 있으므로, 해당 데이터셋은 비선형 데이터로 판단 할 수 있습니다.
 
+## 2 Cycle
+> ### OLS 회귀분석 & (VIF)다중공선성을 확인 하여 Feature 제거 및 보류 작업 실시  
+
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/e133a155-c4ed-44e4-85d6-6bea6682b91c' width="600px">  
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/aeaaa4e5-f219-42f1-a00b-67c2886a0983' width="600px">
+
+
+[독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
 
 
 
