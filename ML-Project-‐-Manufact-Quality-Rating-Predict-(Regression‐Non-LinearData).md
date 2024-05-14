@@ -134,9 +134,16 @@
 
 - 해당 코드에서는 가장 성능이 높게 나왔던 RandomForest회귀모델로 교차 검증을 실시 하였습니다. 
 - 훈련 데이터 세트와 검증 데이터 세트를 분리하여 해당 데이터의 손실값(MSE)를 비교하여 과적합을 검증할 수 있습니다.
-- `parameters = {'max_depth': [11,12,13], 'min_samples_split': [14,15,16], 'n_estimators': [10, 50, 100]}` 하이퍼파라미터 튜닝을 통해서 과적합을 방지하였습니다.
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/90e26ef4-1f0d-4994-bddd-99e8e4aaa04c" width="600px">  
+- `parameters = {'max_depth': [11,12,13], 'min_samples_split': [14,15,16], 'n_estimators': [10, 50, 100]}`   
+
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/90e26ef4-1f0d-4994-bddd-99e8e4aaa04c" width="600px">   
+
+하이퍼파라미터 튜닝을 통해서 과적합을 방지하였습니다.
+해당 결과 훈련 데이터와 검증데이터 간의 손실값이 크게 발생하지 않았음을 알 수 있습니다. 
   
 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/353460c4-c1f0-46f0-9229-a318657fb920" width="900px">  
+
+과적합 여부 시각화 결과 또한 훈련 데이터에서 예측한 loss 값과 검증데이터에서 예측한 loss 값 차이가 거의 일치하였으므로 해당 데이터에서 과적합을 방지 할 수 있엇습니다.
 
