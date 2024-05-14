@@ -184,4 +184,7 @@
 
 
 #### PCA 차원 축소 후 작업 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e4d97e1f-c2d9-4546-a729-3cb74915ff93" width="600px">
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/9bc576d0-17bb-4366-b445-735020417455" width="600px">  
+  
+### 📃 Total Score
+> 차원 축소를 할 시, 기존 데이터 및 Feature 제거 데이터에 비해 성능이 다소 낮아진 것을 확인 할 수 있습니다.
