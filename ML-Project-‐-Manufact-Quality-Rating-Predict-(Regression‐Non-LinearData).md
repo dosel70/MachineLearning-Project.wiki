@@ -171,5 +171,10 @@
 
 - 로그 치환의 경우 기존 데이터의 타겟 데이터 분포가 큰 차이가 없기 때문에 따로 작업은 하지 않았습니다. 
 
-> ### 📌 Target data 분포 작업 후 회귀분석(PowerTransformer)과 기존 데이터 회귀분석
+> ### 📌 Target data 분포 작업 후 회귀분석(PowerTransformer)과 기존 데이터 회귀분석  
 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5932c145-8d89-4d9c-94e4-328ee07136af" width="600px">  
+
+
+### 📃 5 Cycle Result
+### 💡 Target 데이터의 타겟 데이터에 PowerTransformer 작업 후 회귀모델들로 분석 결과 성능점수(R2 Score)가 1.00 값을 나오는 것을 알 수 있으며, 매우 성능이 좋게 나오는 것을 확인 할 수 있지만, 오히려 일반화 성능을 가지지 못한다고 볼 수 있습니다.
