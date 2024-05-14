@@ -1,6 +1,6 @@
 # 📈 비선형 회귀 분석 프로젝트
 
-## 제품의 품질평가 점수를 예측하는 회귀분석 프로젝
+## 제품의 품질평가 점수를 예측하는 회귀분석 프로젝트
 <img src='https://www.s-ge.com/sites/default/files/styles/sge_header_lg/public/static/images/advanced-manufacturing-industrial-robot-with-conveyor-in-manufacture-factory-concept.jpg?itok=rVis9kL_' width="800px">   
 
 ### 📌 데이터 세트 주제  
@@ -24,7 +24,7 @@
   - [데이터 전처리 (결측치, 중복된 데이터, 이상치 등 제거 및 일반화 작업 , 필요없는 Feature 제거)](#전처리-작업)
   - [독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
   - [회귀 분석 실시](#📌-전처리-완료)
-  - [1 Cycle - 사이킷런 라이브러리로 회귀모델 데이터 회귀 분석](#1-Cycle)
+  - [1 Cycle - 회귀모델들의 성능 분석 & 선형 vs 비선형 데이터 판별](#1-Cycle)
   - [2 Cycle - OLS 회귀분석 & 다중공선성 확인](#2-Cycle)
   - [3 Cycle - 교차검증으로 과적합 해소](#3-Cycle)
   - [4 Cycle - 회귀모델 데이터 회귀 분석 및 기존 데이터세트와 성능 비교](#4-Cycle)  
@@ -67,5 +67,29 @@
 - 위 이미지를 종합해서 보면, 첫번째 온도와압력의 상호작용 Feature의 경우 상단에 몰려있고, 넓게 분포되어 있어, 뚜렷한 선형관계를 보이지 않습니다.
 - 나머지 두개의 산점도 역시 대부분 상단에 몰려있으며, 오른쪽으로 갈 수록 분포가 줄어드는 형태를 보입니다. 
 - 위 세개의 산점도를 총합하여 분석해보면, 선형관계보다는 비선형쪽에 더 가까운 것으로 판단됩니다.
-- 하지만 더 명확한 분석을 위해 각 선형회귀모델(LinearRegression)과 나머지 회귀모델들의 성능을 비교 후 확인 해 보겠습니다.   
+- 하지만 더 명확한 분석을 위해 각 선형회귀모델(LinearRegression)과 나머지 회귀모델들의 성능을 비교 후 확인 해 보겠습니다.     
+
+> ### LinearRegression (선형회귀분석)  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/ae8a388f-e35e-47da-a878-d91c2b20d71f" width="600px">  
+
+- 선형회귀모델로 분석한 결과 R2 Score가 0.3450으로 매우 낮게 나온 것을 확인 할 수 있습니다.  
+- 이를 미루어 보았을 때 선형 데이터보다는 비선형데이터에 가깝다고 판단 할 수 있습니다. 
+
+> ### Polynomial Regression (다항회귀분석)
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/6735940f-8a10-4bbf-a0c6-af03a28f6da0' width="800px">  
+
+- 데이터의 R² 점수가 다항식의 차수가 증가함에 따라 급격히 증가하고 있으며, 특히 1차항식에서 2차항식으로 넘어갈 때 큰 향상을 보입니다.
+- 다항회귀와 같은 경우에도 선형모델인 1차항식에서 데이터의 패턴을 잘 설명하지 못하지만, 고차항으로 올라갈수록 데이터의 패턴을 훨씬 잘 설명할 수 있으므로, 해당 데이터는 비선형에 더 가깝다고 볼 수 있겠습니다.  
+
+> ### 전체 회귀모델 성능 분석 시각화   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/46d62ecd-231b-43b2-a1c8-bbaa146aefee" width="800px">
+
+
+### 📃 1 Cycle Result
+> Linear Regression 선형 회귀 모델을 제외한 나머지 회귀모델들의 성능이 매우 높은 것을 알 수 있으므로, 해당 데이터셋은 비선형 데이터로 판단 할 수 있습니다.
+
+
+
+
+
 
