@@ -43,6 +43,7 @@
 ## 해당 데이터셋의 Feature's 분포 확인 (히스토그램)  
 <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/4566ec7e-cbea-44ba-b4f5-187476b10968' width="600px">    
 
+### 히스토그램  
 
 - 해당 데이터 특성상 품질평가 점수의 분포가 99~100 사이의 점수에 매우 많이 분포되어 있기 때문에, 이러한 분포가 나왔습니다.
 - 로그치환 , PowerTransformer 를 활용하여 분포 조정 시행  
@@ -143,7 +144,32 @@
 해당 결과 훈련 데이터와 검증데이터 간의 손실값이 크게 발생하지 않았음을 알 수 있습니다. 
   
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/353460c4-c1f0-46f0-9229-a318657fb920" width="900px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/353460c4-c1f0-46f0-9229-a318657fb920" width="900px">    
 
-과적합 여부 시각화 결과 또한 훈련 데이터에서 예측한 loss 값과 검증데이터에서 예측한 loss 값 차이가 거의 일치하였으므로 해당 데이터에서 과적합을 방지 할 수 있엇습니다.
+### 📃 3 Cycle Result
+
+> 과적합 여부 시각화 결과 또한 훈련 데이터에서 예측한 loss 값과 검증데이터에서 예측한 loss 값 차이가 거의 일치하였으므로 해당 데이터에서 과적합을 방지 할 수 있엇습니다.
+
+## 4 Cycle
+> #### 다중공선성 Feauture 제거 후 데이터와 원본 데이터 회귀모델들의 분석 성능을 비교   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/14ecfa06-a0c3-44a4-bae1-2b3bce69799e" width="800px">  
+
+### 📃 4 Cycle Result
+> 다중 공선성 제거 후 결과 역시 기존 데이터와 마찬가지로 선형 회귀를 제외한 모든 회귀모델들의 성능이 매우 좋게 나오는 것을 알 수 있습니다.  
+
+## 5 Cycle
+> #### Target 데이터 분포 조정 (PowerTransformer , log)  
+
+- 원본 데이터 Target 데이터 분포 히스토그램
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c9eb842d-1d9c-480b-88ad-e8983f72252d" width="600px">  
+
+- Target 데이터 PowerTransformer 작업 후 분포 히스토그램
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/4f7fce61-54b9-48c5-956c-6882debeb776" width="600px">  
+
+- Target 데이터 로그 치환 작업 후 분포 히스토그램
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/f4e6b135-6ff8-4b0f-ab67-9aef19613e01" width="600px">  
+
+- 로그 치환의 경우 기존 데이터의 타겟 데이터 분포가 큰 차이가 없기 때문에 따로 작업은 하지 않았습니다. 
+
+> ### 📌 Target data 분포 작업 후 회귀분석(PowerTransformer)과 기존 데이터 회귀분석
 
