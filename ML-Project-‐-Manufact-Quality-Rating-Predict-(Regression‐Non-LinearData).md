@@ -29,7 +29,7 @@
   - [3 Cycle - 교차검증으로 과적합 해소](#3-Cycle)
   - [4 Cycle - 회귀모델 데이터 회귀 분석 및 기존 데이터세트와 성능 비교](#4-Cycle)  
   - [5 Cycle - Target Data 분포 조정 후 다시 회귀분석](#5-Cycle)  
-  - [6 Cycle - 다중공선성 해소 없이 차원축소로 회귀분석]
+  - [6 Cycle - 다중공선성 해소 없이 차원축소로 회귀분석](#6-Cycle)
   - [최종 결론](#Total-Result)
 
 ## 데이터세트(csv파일 PNG) <ManuFact Quality Rating Predict>
@@ -57,7 +57,9 @@
 ## Heatmap (각 컬럼들의 상관관계 확인)
 <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/7b01dc7c-000e-46d9-93ec-e0297b14c0a1' width="600px">  
 
-히트맵을 통해 컬럼들의 상관관계를 확인 해 본 결과 재료의 융합지표와 변환 지표 간의 상관관계가 매우 높은 것을 알 수 있으며, 이는 다중공선성에서 문제가 발생할 가능성이 매우 높을 수 있습니다.
+히트맵을 통해 컬럼들의 상관관계를 확인 해 본 결과 재료의 융합지표와 변환 지표 간의 상관관계가 매우 높은 것을 알 수 있으며, 이는 다중공선성에서 문제가 발생할 가능성이 매우 높을 수 있습니다.  
+  
+👉 [2 Cycle로 이동](#2-Cycle)
 
 ## 1 Cycle
 > ### 회귀모델들을 사용하여 성능을 평가하고, 독립변수들과 종속변수간의 산점도를 분석하여 총합하여 선형/비선형 데이터 판별
@@ -90,14 +92,51 @@
 
 ## 2 Cycle
 > ### OLS 회귀분석 & (VIF)다중공선성을 확인 하여 Feature 제거 및 보류 작업 실시  
+  
+- OLS 이미지
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/e133a155-c4ed-44e4-85d6-6bea6682b91c' width="600px">   
+---   
 
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/e133a155-c4ed-44e4-85d6-6bea6682b91c' width="600px">  
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/aeaaa4e5-f219-42f1-a00b-67c2886a0983' width="600px">
+- #### VIF 점수 이미지
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/aeaaa4e5-f219-42f1-a00b-67c2886a0983' width="600px">  
+---    
 
+- pairplot 이미지  
 
-[독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/ec626bf9-bd62-4e15-81f4-2ef657c6cdaa' width="600px">  
 
+### 📃 2 Cycle Result  
+> 앞서 히트맵에서 봤듯이, 재료 융합 지표와 변환 지표 간의 상관관계가 매우 높음을 알 수 있었고, 다중공선성 문제가 발생할 것으로 예상을 하였습니다.  
+   
+> pairplot 및 vif 점수를 봐서 알 듯이 재료 융합 지표 Feature의 다중공선성이 심하다는 것을 알 수 있었습니다.  
+   
+> correlation 결과 타겟데이터의 상관관계에 대해 재료 변환 지표가 융합지표 보다 더 높게 나타 났기 때문에, **재료 융합 지표 Feature를 제거** 후 회귀분석을 진행해보도록 하겠습니다.
+ 
+👉 [독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)  
 
+## 3 Cycle
+> #### 다중공선성 해소 한 데이터에서 교차검증으로 과적합을 방지하겠습니다.
 
+- ### 📌 재료 융합 지표 Feature 제거 후 OLS 및 VIF 점수 이미지  
 
+- feature 제거 후 OLS 분석 결과  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/10c3b2d8-5903-4b53-b567-7615579384fd" width="600px">  
+  
+- feature 제거 후 VIF 점수 결과 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/59e71d4a-c2a7-4081-88e0-3cf97c337c5e" width="600px">  
+
+👉 [제거 전 VIF 이미지 확인](#VIF-점수-이미지)
+
+- 재료 융합 지표 Feature를 제거 후 OLS 확인 결과 R2 Score가 0.954에서 0.818로 떨어졌음을 알 수 있지만, Feature들의 다중공선성 문제는 해결한 모습을 볼 수 있습니다.    
+- 우선은 다중공선성 해소한 데이터로 교차검증을 통해 과적합을 방지해보도록 하겠습니다.   
+ 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/825709c4-f26c-40e7-9c59-af9b54e813cf" width="600px">    
+
+- 해당 코드에서는 가장 성능이 높게 나왔던 RandomForest회귀모델로 교차 검증을 실시 하였습니다. 
+- 훈련 데이터 세트와 검증 데이터 세트를 분리하여 해당 데이터의 손실값(MSE)를 비교하여 과적합을 검증할 수 있습니다.
+- `parameters = {'max_depth': [11,12,13], 'min_samples_split': [14,15,16], 'n_estimators': [10, 50, 100]}` 하이퍼파라미터 튜닝을 통해서 과적합을 방지하였습니다.
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/90e26ef4-1f0d-4994-bddd-99e8e4aaa04c" width="600px">  
+  
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/353460c4-c1f0-46f0-9229-a318657fb920" width="900px">  
 
