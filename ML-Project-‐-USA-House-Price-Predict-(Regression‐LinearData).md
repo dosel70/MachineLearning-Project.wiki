@@ -31,7 +31,7 @@
 <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/2d1b047e-6a98-450b-afa3-5743575044b2' width="600px">
 
 ## 전처리 작업
-- ✏️ 해당 데이터세트 에서는 결측치 및 중복치가 없었으며 컬럼들의 분포 또한 아래와 같이 정규분포화가 잘 되어 있습니다.
+- ✏️ 해당 데이터세트 에서는 결측치 및 중복된 데이터가 없었으며 컬럼들의 분포 또한 아래와 같이 정규분포화가 잘 되어 있습니다.
 <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/99b355c9-092b-409e-934d-56d0ce73e50e' width="600px">
 
 ## correlation 종속변수와의 상관관계 분석
