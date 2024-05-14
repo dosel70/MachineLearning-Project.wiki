@@ -1,6 +1,6 @@
 # 📈 선형 회귀 분석 프로젝트  
 
-## 미국 주택 가격 예측 회귀분석
+## 미국 주택 가격 예측 회귀분석 프로젝트
 <img src="https://blog.kakaocdn.net/dn/r7ewt/btq8TSge90l/Ie7lNsaBoAoXWafOnsbI60/img.jpg">    
 
   ### 📌 데이터 세트 주제 
