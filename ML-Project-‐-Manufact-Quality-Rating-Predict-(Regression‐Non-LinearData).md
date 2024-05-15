@@ -182,6 +182,18 @@
 ## 6 Cycle  
 > ### 다중 공선성을 해소하지 않고 PCA 차원축소 기법으로 해당 데이터셋 회귀분석 실시  
 
+> #### PCA 차원축소 데이터프레임 생성    
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7a9652c4-9674-45f8-a587-3fc22820f68a" width="600px">  
+> 낮은 차원에서도 데이터 보존율이 높은 것을 확인 할 수 있습니다.  
+
+> #### PCA 차원축소 (2차원으로 축소)  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c2323880-3add-47e3-8e60-85375ba6cca8" width="600px">  
+
+> #### 차원축소 데이터 vs 다중공선성 Feature 제거 데이터 시각화   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/22907a1e-9738-42be-accf-3a6a5bfcf487" width="600px">  
+
+>####  Random Forest 회귀모델로 다중공선성 제거 Feature 데이터와 PCA 차원축소 데이터와 성능을 비교하였을 때 차원축소 를 했을 경우에도 성능이 크게 낮아지지 않는 것을 확인 할 수 있습니다.
   
 ### 📃 Total Score
 > 해당 제조 품질점수 예측 데이터에는 과적합이 존재하지 않습니다.
@@ -192,4 +204,3 @@
 
 > 가장 성능이 좋은 회귀모델은 RandomForestRegressor , GradientBoostingRegressor 입니다.  
 
-> 다중공선성 문제가 있는 Feature를 제거 후 분석 하는 것을 권장합니다.
