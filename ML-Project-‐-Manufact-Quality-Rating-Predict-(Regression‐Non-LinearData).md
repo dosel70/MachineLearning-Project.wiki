@@ -184,7 +184,8 @@
 
 > #### PCA 차원축소 데이터프레임 생성    
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7a9652c4-9674-45f8-a587-3fc22820f68a" width="600px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7a9652c4-9674-45f8-a587-3fc22820f68a" width="600px">   
+ 
 > 낮은 차원에서도 데이터 보존율이 높은 것을 확인 할 수 있습니다.  
 
 > #### PCA 차원축소 (2차원으로 축소)  
