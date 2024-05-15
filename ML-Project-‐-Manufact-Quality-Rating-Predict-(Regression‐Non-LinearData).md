@@ -192,7 +192,7 @@
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c2323880-3add-47e3-8e60-85375ba6cca8" width="600px">  
 
 > #### 차원축소 데이터 vs 다중공선성 Feature 제거 데이터 시각화   
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/22907a1e-9738-42be-accf-3a6a5bfcf487" width="600px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/22907a1e-9738-42be-accf-3a6a5bfcf487" width="900px">  
 
 >####  Random Forest 회귀모델로 다중공선성 제거 Feature 데이터와 PCA 차원축소 데이터와 성능을 비교하였을 때 차원축소 를 했을 경우에도 성능이 크게 낮아지지 않는 것을 확인 할 수 있습니다.
   
