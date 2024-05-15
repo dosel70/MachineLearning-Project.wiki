@@ -1,7 +1,7 @@
 # 📈 고차원 이진 분류 분석 프로젝트  
 
 ## 관상동맥 질환 환자 예측 분류 분석 프로젝트
-<img src="https://newsimg-hams.hankookilbo.com/2022/11/15/74f4c2d2-141e-45c7-99c2-60b420954018.jpg">  
+<img src="https://mdtoday.co.kr/news/data/20240220/p1065576020248453_227_thum.jpg">  
 
   ### 📌 데이터 세트 주제 
   - 나이, 성별, 신체 사이즈, BMI, Na 같은 신체 특성들을 활용하여 관상동맥질환의 치사량을 분석하겠습니다.
