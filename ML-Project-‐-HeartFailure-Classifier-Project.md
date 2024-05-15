@@ -1,195 +1,219 @@
 # 📈 분류 분석 프로젝트  
 
-## 심부전 질환 환 예측 분류 분석 프로젝트
-<img src="https://jhealthfile.joins.com//photo/2022/01/21/13488d916e34b.jpg">    
+## 심부전 질환 환자 예측 분류 분석 프로젝트
+<img src="https://newsimg-hams.hankookilbo.com/2022/11/15/74f4c2d2-141e-45c7-99c2-60b420954018.jpg">  
 
   ### 📌 데이터 세트 주제 
-  - 해당 지역의 수익, 방의 개수, 침실의 개수 등의 Feature들을 활용하여 주택 가격의 값을 회귀분석하여 예측합니다.
+  - 환자들의 각종 질병들을 활용하여 심부전 질환 환자들을  분류 분석하여 예측합니다.
   #### 📌 컬럼별 설명
-  - Avg. Area Income : 해당 지역의 평균 수익
-  - Avg. Area House Age : 해당 지역 내 각 주택의 평균 연식을 나타내는 특성을 나타내는 Feature
-  - Avg. Area Number of Rooms : 주택의 평균 방 개수 
-  - Avg. Area Number of Bedrooms : 주택의 평균 침실 개수 
-  - Area Population : 지역의 인구
-  - **Price : 주택 가격 (**Target 데이터(독립변수)**)**
-  - Address : 주택 주소
+  - Age : 나이
+  - Sex: 성별  
+  - ChestPainType : 흉통 타입
+  - RestingBP : 휴식시 혈압
+  - ChestPainType : 흉통 타입
+  - RestingBP : 휴식 시 혈압
+  - Cholesterol : 콜레스테롤
+  - FastingBS : 빠른 혈압 환자
+  - RestingECG : 휴식 시 혈압 심전도 타입
+  - MaxHR : 최대 심박수
+  - ExerciseAngina : 협심증
+  - Oldpeak : 운동 시 심전도 기울기
+  - ST_Slope : 운동으로 인한 심박수 증가율 기울기
+  - HeartDisease : 심부전 질환 유무
     
-  ### ✏️ 미국 주택 가격 예측 회귀 프로젝트 진행 방향성
+  ### ✏️ 심부전 질환 예측 분류 프로젝트 진행 방향성
   - [데이터 전처리 (결측치, 중복된 데이터, 이상치 등 제거 및 일반화 작업)](#전처리-작업)
   - [독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
-  - [회귀 분석 실시 (1 ~ 7 Cycle)](#📌-전처리-완료)
-  - [1 Cycle - Pytorch & 사이킷런 라이브러리로 회귀모델 데이터 회귀 분석](#1-Cycle)
-  - [2 Cycle - Pytorch로 과적합 분석 ](#2-Cycle)
-  - [3 Cycle -Sklearn으로 과적합 분석 ](#3-Cycle)
+  - [분류 분석 실시 (1 ~ 7 Cycle)](#📌-전처리-완료)
+  - [1 Cycle - Logistic Regression (로지스틱회귀분석)으로 작업](#1-Cycle)
+  - [2 Cycle - lda 차원축소 후 로지스틱 회귀분석 ](#2-Cycle)
+  - [3 Cycle - 오차행렬 정리 및 그에 따른 임계치 조정 ](#3-Cycle)
   - [4 Cycle - OLS 회귀분석 & 다중공선성 확인](#4-Cycle)
   - [5 Cycle - 다중공선성 해소한 데이터세트로 과적합 여부 확인](#5-Cycle)
-  - [6 Cycle - Lasso & Ridge (Regularized_linear_regression 정규화된 선형 회귀) 분석](#6-Cycle)
-  - [7 Cycle - 회귀모델 데이터 회귀 분석 및 기존 데이터세트와 성능 비교](#7-Cycle)
+  - [6 Cycle - feature 제거 후 데이터 vs 차원축소 데이터) 분석](#6-Cycle)
+  - [7 Cycle - 나머지 분류모델들과 로지스틱회귀 모델의 성능 비교](#7-Cycle)
   - [최종 결론](#Total-Result)
 
 ## 데이터세트(csv파일 PNG) <USA House Price Predict>
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/2d1b047e-6a98-450b-afa3-5743575044b2' width="600px">
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/ee6ab461-bab9-44c7-8cc3-a889fd50c21e' width="600px">
 
 ## 전처리 작업
-- ✏️ 해당 데이터세트 에서는 결측치 및 중복된 데이터가 없었으며 컬럼들의 분포 또한 아래와 같이 정규분포화가 잘 되어 있습니다.
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/99b355c9-092b-409e-934d-56d0ce73e50e' width="600px">
+- ✏️ 해당 데이터세트 에서는 결측치 및 중복된 데이터가 없었으며 범주형 데이터들은 모두 등급으로 형태가 잡혀있는 구조여서 LabelEncoding 작업을 하여서 수치형으로 바꿔주었습니다.  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/6d53f1b2-6cf8-4a3c-beee-243690ccb313" width="600px">
 
 ## correlation 종속변수와의 상관관계 분석
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/b675d383-f5a2-4de2-9435-91f38c033a99' width="600px">  
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/54b8c5c4-f8aa-42bf-ae4f-bd5e5ab6da63' width="600px">  
 
-위 이미지와 같이 Area Income 즉 지역의 수입이 가장 상관관계가 높았으며, 가장 상관관계가 낮은 Feature는 침실의 개수였습니다.   
-후에 OLS(최소제곱법)와 VIF 점수를 토대로 correlation과 비교하여 분석하겠습니다.  
+위 이미지와 같이 ST_Slope (ST 분절)가장 상관관계가 높았으며, 가장 상관관계가 낮은 Feature는 RestingECG (안정을 취했을 때, 심전도) 였습니다.   
+후에 OLS(최소제곱법)와 VIF 점수를 토대로 correlation과 비교하여 분석하겠습니다.    
+
 [4 Cycle 로 이동](#4-Cycle)
 
 ### 📌 전처리 완료  
 
 ## 1 Cycle  
-> ### sklearn(사이킷런 라이브러리) & Pytorch 로 LinearRegression 및 이외 다변량 회귀 모델 훈련
+> ### pytorch로 Logistic Regression (로지스틱회귀분석) 으로 작업
 
-- #### Pytorch로 다중선형회귀 분석을 통해 각 Feature의 가중치(기울기)와 편향 구하기
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/ad0c4d3c-297b-4072-8143-4e9c5654faa1' width="800px" style="margin-bottom:10px">  
-  
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/1aabf95b-ba49-4a04-8452-c83f71479f91' width="800px" style="margin-bottom:10px">   
+- #### Validatation Data & TEST Data의 loss 값을 비교하여 과적합 분석 시각화 
+  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/41204183-6357-400a-94d8-09582051d408' width="800px" style="margin-bottom:10px">  
+   
 
-  > 위 이미지와 같이 다중선형회귀에서 각 Feature들의 가중치와 편향을 산출 하였습니다.
+> Pytorch로 검증데이터와 테스트데이터와의 loss 값을 비교해보았을 때
+둘 다 큰 차이가 발생하지 않았으므로, 해당 데이터는 과적합이 발생하지 않았음을 알 수 있습니다.  
+
+Train Data loss: 0.4127 , Test Data loss: 0.4088
 
     
-- #### LinearRegression 훈련 Sourcode PNG
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/e18c9729-c907-4ebb-a002-f026b811edbf' width="800px" style="margin-bottom:10px">  
+- #### pytorch-LogisticRegression 훈련 결과 
+  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/7a9d4d51-85cc-49c8-b3e5-7be7faefc4eb' width="800px" style="margin-bottom:10px">  
   
-  > 위 이미지와 같이 coef_를 통해서 각 Feature 마다 기울기와 해당 데이터의 편향을 산출하였습니다.  
+> 위 이미지와 같이 정확도가 0.8696, F1 Score가 0.8537로 높게 나타난 것을 알 수 있었으며, pytorch에서 epoch와 learning_rate를 적절하게 준 뒤 과적합도 방지 할 수 있었습니다.  
   
-- #### PolynomialRegression 훈련 (degree->2) PNG
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/d6cb6db9-c0be-4bad-8766-ee2483835532' width="800px" style="margin-bottom:10px">
+- #### Sklearn을 활용해서 로지스틱회귀분석
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/4c645f36-927c-4d6c-a32d-618645ee46bb' width="800px" style="margin-bottom:10px">  
 
-- #### RandomForest, GradientBoosting, XGBM, LGBM Regressor PNG
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/39fe4ebc-1efb-43ec-8d78-4fbae263b9f1' width="800px" style="margin-bottom:10px">
-
-- #### 💡 Polynomial Regression Distribution (다항회귀모델에서 최적의 항 차수를 찾기)
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/8b0b7ae4-3757-4ad3-8296-08e807045905' width="1000px" style="margin-bottom: 10px">  
-  > 다항회귀로 분석을 할때에는 해당 데이터에서는 항 차수가 2차항에서 3차항으로 설정할때 가장 성능이 높게 나왔습니다.
-
-- #### 💡 Total Regressor's R2 Score (전체 회귀모델 성능 분석 (다항회귀 제외))
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/ebf6d888-678e-41f6-a146-6f32b7e1b005' width="1000px" style="margin-bottom:10px">  
+- 성능 점수 산출
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/88613556-8ccb-449d-a353-9211e854db26" width="800px">
 
 
 ### 📃 1 Cycle Result
-> Linear Regression 선형 회귀 모델의 경우 R2 Score가 0.9211로 모든 회귀모델 중에서 가장 높은 수치를 기록하였습니다.
-> 다른 회귀모델들도 모두 0.8 이상의 성능 점수를 가졌기 때문에 모두 성능이 좋다고 볼 수 있지만, 선형회귀모델로 분석하였을 때 성능이 가장 높게 나오므로, 해당 데이터는 선형 데이터에 가깝습니다.
+>Pytorch에서 시그모이드 함수를 사용한 결과와 sklearn에서 Logistic Regression을 사용한 결과가 비슷한 수치를 보이지만
+
+> pytorch로 로지스틱회귀분석을 하였을 때가 더 성능이 높은 것을 알 수 있었습니다.  
+
+> 결론적으로 로지스틱회귀분석을 사용했을 때, 모든 성능점수가 0.8를 상회하는 것을 볼 수 있으므로, 해당 데이터에서는 로지스틱 회귀기법이 좋은 성능을 보입니다.
 
 ## 2 Cycle
-> ### Pytorch로 손실값 산출 및 과적합 분석
-> 훈련데이터와 검증데이터간의 손실값 차이를 시각화하여 과적합의 여부를 확인 할 수 있습니다.
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/eb63cdf8-fd5c-460b-b74c-39a49d695fd6" width="600px">
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/506112a8-72ce-4f26-8c04-dc35c10bec53" width="600px">
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/83953fe2-3e50-4871-b9f5-c62c2c2780b6" width="600px">
+> ### 차원 축소를 한 다음, 로지스틱 회귀 진행
+> lda 차원축소 후 로지스틱 회귀분석 진행 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/ea11c331-20ee-4367-a64f-da8dc9e2595d" width="800px">    
 
-#### ✨ 훈련 데이터와 검증 데이터의 손실값 차이 시각화 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/d233c887-2fa2-4d1c-901a-264d4cdf8f4d" width="700px">   
+- lda 차원축소 후 로지스틱 회귀 결과 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/0f43825f-a49f-440f-b2d6-68ebca09a09c" width="800px">  
+
+- 기존 pytorch-Logistic Regression과 lda 차원축소-Logistic Regression 비교 그래프 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7aee5c78-db70-4dd5-98d3-c57cb27ec7f3" width="800px">
+
 
 ### 📃 2 Cycle Result
-> #### **위 시각화 이미지와 같이 훈련데이터 loss값과 검증데이터의 loss값이 epoch 횟수가 증가함에 따라 거의 동일한 loss값으로 나오는 것을 볼 수 있습니다.**  
-> #### 📌 따라서, 본 데이터셋은 OLS 회귀 분석이나 다중공선성 검토를 수행하기 전부터 과적합 문제가 존재하지 않는 것으로 보입니다.   
-> #### 이는 데이터의 특성상 독립변수들이 종속변수에 대해 유의미한 영향을 미치며, 다중공선성 또한 낮아 모델의 안정성을 보장하고 있음을 시사합니다.
+> #### 차원축소를 하지 않고, 로지스틱회귀분석을 사용하였을 경우와 LDA를 통해 2차원으로 차원축소를 하였을 때와 큰 차이가 없음을 알 수 있습니다.  
+> #### 로지스틱 회귀 분석을 통해 차원 축소된 데이터에 대한 예측을 수행하고, 이에 따른 임계치를 조정하여 오차 행렬을 분석하겠습니다. 
+
 
 ## 3 Cycle
-> ### Sklearn으로 cross_val_score 라이브러리 함수를 활용하여 과적합 분석
->  `from sklearn.model_selection import cross_val_score`
+> ### lda 차원축소  Logistic Regression 으로 분석한 데이터의 임계치(Threshold) 조절 시행
+>  오차행렬 정리 
 
-> cross_val_score 함수를 활용하여 훈련데이터와 검증데이터 간의 손실값 차이를 시각화하여 과적합의 여부를 확인 할 수 있습니다.
-<div>
-  <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7497fd98-499b-4634-be7e-b39a9f6554df" width="600px" style="margin-bottom: 30px">
-</div>
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/da912431-a391-493c-96ce-1fdb7da3f35a" width="800px" style="margin-bottom: 30px">  
 
-  
-> **시각화 이미지 (훈련데이터(orange) vs 검증데이터(blue))**
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/31891532-4c66-44bf-a82a-a9ca4b690a85" width="600px" style="margin-bottom: 10px">
->
+- #### 🏆임계치를 낮춰서 재현율을 높여주는 것이 적합하다. (실제 심부전 환자를 정상으로 잘못분류하지 않게끔 하기 위해)
 
-### 📃 3 Cycle Result
-> #### Sklearn에서 cross_val_score 이라는 라이브러리 함수를 사용하여 과적합을 분석하였을 때도 마찬가지로 과적합이 존재하지 않는 다는 것을 알 수 있었습니다.
+> **Threshold를 0.4로 낮추면 재현율(Recall)이 기존 0.8660에서 0.9072으로 증가하는 것을 볼 수 있습니다.**
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e08ef1ae-ee08-4a22-8123-4add8e8b3a6b" width="800px" style="margin-bottom: 10px">  
+
+> **ROC Curve** 이미지  
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/b3f6a059-c766-4fa5-92d4-27f80363ef1f" width="800px">
+
+
+### 📃 3 Cycle Result  
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/1bc3354d-476f-4c06-be1b-0a865270377a" width="800px">  
+
+
+> #### 로지스틱 회귀기법을 사용해서 차원축소를 한 결과 임계치를 0.4로 낮출 경우 정확도 점수와 F1 Score는 아주 낮은 폭으로 낮아졌지만, 재현율을 0.86에서 0.9로 높힘으로써 얻고자 하는 결과를 얻을 수 있었습니다.
+
+최종적으로 임계치를 0.4로 낮출 때 최적의 결과를 얻을 수 있었습니다.
 
 ## 4 Cycle
 > ### OLS(최소제곱법) & VIF(다중공선성 점수) 산출 & Feature 제거 및 보류 작업
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/d1d7e228-ae9a-4915-9705-d7029e459dfe" width="600px">   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/261c6358-0960-4963-99da-c0b130a3be81" width="600px">   
 
-- OLS 분석 결과 위에서 correlation에서 가장 타겟데이터와의 상관관계가 낮았던 침실의 개수의 P-Value 값이 다른 Feature들에 비해 약간 높은 수치를 보였습니다. [독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
+- OLS 분석 결과 RestingECG와 MaxHR의 P-Value 값이 다른 Feature들에 비해  높은 수치를 보였습니다. 
   
-- 이는 침실의 개수가 주택 가격에 대해 다른 독립변수들에 비해 영향력이 적다는 것을 의미합니다.
+- 이는 해당 두개의 Feature가 심부전 질환 예측 하는 것에 대해 다른 독립변수들에 비해 영향력이 적다는 것을 의미합니다.
 - 다음으로 VIF 점수를 통해서 독립변수들의 다중공선성을 확인 해 보겠습니다.
   
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/21dcaff2-e793-4181-9c6e-2a75e0887836" width="600px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e6197084-6abf-4a13-a944-556e47609169" width="600px">  
 
-> 위 이미지와 같이 주택의 방의 개수의 다중공선성 점수가 가장 높은 것을 확인 할 수 있습니다.
-> 방의 개수의 경우 침실의 개수를 나타내는 Feature와 연관성이 높기 때문에 아마 침실의 개수 Feature 때문에 다중공선성 점수가 높아진 것으로 판단 할 수 있습니다.
-> 결과적으로 종속변수와의 상관관계가 더 낮은 침실의 개수를 제거 하면 방의 개수의 다중공선성을 해소할 수 있을 것입니다.
+> 위의 이미지에서 RestingBP와 ,Age, MaxHR feature들의 다중공선성이 높은 것을 알 수 있습니다.
+> RestingBP 와 RestingECG 같은 경우 타겟데이터에 대한 correlation에서 낮은 영향을 보였기 때문에 해당 두개의 Feature를 제거하도록 하겠습니다.  
+[독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
+> 해당 두개의 Feature 제거 후 OLS 분석 이미지를 보여드리겠습니다.
 
- <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c748e4f4-0930-40bb-aa68-6a71fa06fd56" width="500px">  
+ <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/0905a58b-ee09-4f76-bc2f-81e1c1a5c2a6" width="600px">  
 
  ### 📌 Feature 제거 후 OLS 분석 결과
- <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/f160bf16-017d-41d9-9992-049a76ed57cc" width="500px">  
+ <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/57ec70ad-3b12-4640-8d33-083cbd2311b8" width="600px">  
  
- > OLS 회귀분석 결과 R2 Score는 기존 0.964로 동일 한 것을 볼 수 있습니다.  
+ > OLS 회귀분석 결과 나머지 Feature들의 p-value 값이 안정적으로 된 것을 볼 수 있습니다. 
 
- ### 📌 Feature 제거 후 VIF 점수 산출  
- <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/1c896e34-ac19-400e-989c-633dea4ff320" width="500px">  
- 
- > VIF 산출 결과 주택의 방 개수 Feature의 다중공선성 점수가 많이 감소하여 이전에 비해 다중공선성 문제를 해소할 수 있었습니다.
-
- ### 📃 4 Cycle Result
- > OLS 회귀분석과 VIF점수를 통한 다중공선성 문제를 해소를 하였습니다.
->
-> 위 작업을 통해 회귀모델의 성능을 평가하고, 과적합 여부를 확인 하겠습니다.
 
 ## 5 Cycle  
-> ### Feature(주택의 침실의 개수) 제거 후 과적합 확인
+> ### Feature 제거 후 로지스틱 회귀 분석 및 과적합 확인
 
 #### Pytorch로 과적합 분석 시각화 (Train Data loss vs Validation Data loss)
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c517060f-cceb-4432-97e0-a6c8353aa703" width="700px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/937666cc-7a7e-453c-b18c-c26b8d50415c" width="700px">  
 
-> Pytorch로 과적합 분석을 시각화 한 결과 기존 Feature 제거 전 데이터와 마찬가지로 과적합은 존재하지 않았습니다.  
+#### Feature 제거 전 과적합 분석 시각화 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/966036c7-bbdd-4ed9-9921-b641ee5d7214" width="700px">   
 
-#### Sklearn으로 과적합 분석 시각화 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/fdaea798-2e20-425e-9d81-43abdeed780a" width="700px">  
+> 📌 다중공선성 문제가 있었던 Feature들을 제거 후 pytorch로 과적합을 분석하였습니다.  
 
-> cross_val_score 함수를 활용하여 과적합을 분석한 결과 역시 Feature를 제거해도 과적합은 발생하지 않았습니다.
+> 그 결과 이전 Feature 제거 전 보다 train data와 validation data 와의 손실값 차이가 더 줄었으며, 과적합을 더 해소 할 수 있었습니다.
+
+#### Feature 제거 후 로지스틱 회귀 분석 결과
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/1089a0f3-e6a2-4b8d-8455-d29274762252" width="700px">  
+
+> Feature 2개 삭제 후 로지스틱 회귀 분석을 한 결과 마찬가지로 정확도가 0.8587, F1 Score가 0.8762로 높게 나온 것을 알 수 있습니다.   
+
+#### 💡 원본데이터, 차원축소데이터, 다중공선성 해소 데이터의 로지스틱 회귀 성능 비교 시각화    
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/a5a44006-2be7-4733-9c33-1696d1b36864" width="800px">
+
+
 
 ### 📃 5 Cycle Result  
-> 해당 데이터세트에서 다중 공선성을 해소하기 위해 침실의 개수를 나타내는 Feature를 제거하여도, 과적합 문제는 발생하지 않습니다.
-> 다음으로는 Feature 제거 전 데이터에서 Lasso, Ridge 회귀를 사용하여 모델의 규제 효과와 성능을 분석하겠습니다.
+> 해당 데이터세트에서 다중 공선성을 해소하기 위해  Feature 2개를 제거하여도, 과적합 문제는 발생하지 않습니다.  
+  
+> 정확도 측면에서, 차원축소를 했을 때와 차원축소를 하지 않고 다중공선성 제거 한 데이터와 점수가 동일하였고, F1 Score에서는 다중공선성을 제거한 데이터가 가장 점수가 높았씁니다.
+
+> 다음으로는 다중공선성 제거 한 데이터를 기반으로, 다른 분류모델들과 성능을 비교해보겠습니다. 
 
 ## 6 Cycle
-> ### Feature 제거 전 원래 데이터셋에서 Lasso, Ridge 회귀를 활용하여 일반화 성능 평가
+> ### 로지스틱회귀 성능과  다른 분류모델들의 성능 비교    
 
-- #### Lasso
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/d5014bfd-41d2-4ea6-8038-062799c41c80" width="600px">
+- #### Accuracy Score & F1 Score 시각화
 
-> #### 📌 다중공선성으로 보이는 Feature 제거하기 전 데이터에서 Lasso 회귀분석을 한 결과 다양한 규제 값에서도 lasso 회귀 모델의 성능지표가 거의 일정하게 유지되었습니다.
-> #### 이는 해당 데이터셋이 과적합 문제를 겪지 않고 있으며, 규제 파라미터를 변경해도 모델 성능에 큰 영향을 미치지 않음을 알 수 있습니다.
-> #### **따라서 해당 데이터는 이미 최적화되어있기에, 추가적인 규제는 필요하지 않을 수 있습니다.**
-> ##### 추가적으로 이러한 결론을 바탕으로 다음 단계로 Ridge 회귀를 적용하여 모델의 성능을 비교해보겠습니다.
-
-- #### Ridge
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/2c147fec-9722-4747-832c-03c98b09d23c" width="600px">  
-
-> #### 📌 Ridge 회귀 분석도 마찬가지로 다양한 규제 파라미터 값을 주어도 회귀모델의 성능지표가 거의 일정하게 유지되었으며, 특히 규제값이 1000일 때, 성능이 꽤 저하됨을 관찰했습니다. 이러한 결과는 1000과 같은 너무 큰 규제는 피해야 함을 의미합니다.
->
-> #### 결론적으로 해당 데이터셋이 과적합 문제를 겪지 않고 있으며, Ridge 회귀를 통해서 따로 VIF를 산출해서 제거할 필요 없이 RIdge 회귀를 통해 다중공선성을 잘 해결할 수 있음을 알 수 있습니다.
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/b4b582f0-99ee-4eee-b6b0-376a3b492eff" width="600px">
 
 ### 📃 6 Cycle Result
-> 해당 데이터셋은 과적합 문제가 없으며, Lasso와 Ridge 회귀 모델에서 다양한 규제(alpha) 값에 대해 성능이 안정적으로 유지되었습니다. 이는 데이터가 잘 정제되어 있고, 다중공선성이 크지 않음을 나타냅니다. 따라서, 추가적인 규제 조정 없이도 모델의 성능은 충분히 양호하며, 과도한 규제는 성능 저하를 초래할 수 있습니다.
+> 📌 다중공선성으로 보이는 Feature 제거 후 데이터에서 다른 분류모델들의 성능을 분석하여 시각화 한 결과 RandomForest, Lgbm 같은 분류모델들의 성능이 높았지만, 
+  로지스틱 회귀분석 역시 성능이 높게 나왔으므로, 임계치를 낮춘 뒤 재현율을 높혀주어서 성능을 업그레이드 시키도록 하겠습니다.
+
 
 ## 7 Cycle 
-> ### 다중공선성 Feature를 제거한 데이터와 기존 데이터와의  회귀모델 성능 비교
+> ### 다중공선성 Feature를 제거한 데이터의 임계치 조정 후 성능 및 시각화 
 
-- 기존 데이터 회귀모델 성능 비교 그래프
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/46b63e48-1762-4b18-8ab7-2f5c5d1b7bd6" width="800px">
+- Threshold(임계치)에 따른 성능 점수 시각화 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/442d5a67-42ae-4843-9d49-9ff4aa03d0ce" width="800px">
+  
+- Threshold를 기존 0.5에서 0.4로 조정
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/146e0fed-c21a-4c79-af56-f19ccd19c586" width="800px">    
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/a0f9e3d0-a72c-4ba2-a774-a610d6162d4c" width="800px">  
+- Threshold 0.4 결과   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/85726ae3-6579-48ff-954f-3366511ff479" width="800px">  
+
+- Threshold에 따른 정밀도 , 재현율 추이 시각화  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5a376361-70f1-45f9-8d5e-2355998a9bef" width="800px">    
+
+- ROC curve 시각화 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/95a262ae-a477-4571-b620-e02c537f2a8d" width="800px">   
 
 ## Total Result
 - ### ✨ 최종결론
-- 다중공선성을 해소하기 위해 Feature를 제거한 데이터셋과 기존 데이터셋과의 회귀모델들의 성능을 비교한 결과 큰 변화폭은 없었으며, Decisiton Tree Regressor, XGBM과 LGBM 회귀모델의 성능을 소폭 증가시킬 수 있었지만, RandomForest회귀모델과 GradientBoosting Regressor회귀모델의 성능은 소폭 감소하였습니다.
-- 그러나 아주 큰 변화라고 볼 수 없기 때문에, 기존 데이터셋 자체의 데이터가 잘 정제되어 있음을 알 수 있었습니다.  
+- 다중공선성을 해소하기 위해 Feature를 제거한 데이터셋과 기존 데이터셋과, 차원축소한 데이터셋의 로지스틱회귀분석 성능을 비교한 결과 큰 변화폭은 없었으며, 모두 성능이 좋았던 것을 알 수 있었습니다.   
+- 과적합의 문제도 하이퍼파라미터 튜닝을 통해 방지 할 수 있었습니다.  
 
-[맨위로 이동](#미국-주택-가격-예측-회귀분석)
+[맨위로 이동](#심부전-질환-환자-예측-분류-분석-프로젝트)
