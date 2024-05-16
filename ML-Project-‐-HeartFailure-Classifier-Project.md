@@ -222,7 +222,18 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/0f43825f-a49f-440f-b2d6-68ebca09a09c" width="800px">    
 
 - 분석 결과 (Feature 제거 후 차원축소 vs Feature 제거 전 차원 축소)  
-> Feature 3개 제거 후 차원축소를 한 결과, 기존 제거 하기 전 차원축소를 하였을 때와 성능이 똑같았습니다.  
+> Feature 3개 제거 후 차원축소를 한 결과, 기존 제거 하기 전 차원축소를 하였을 때와 성능이 똑같았습니다.   
+
+- 임계치 조정 성능 지표  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/4c459877-fe34-4c0d-855e-da1d30b78727" width="800px">   
+
+> Feature 제거 후 lda 차원축소 데이터의 임계치 분포를 보았을 때 임계치가 0.3일때 최적의 성능을 구할 수 있었습니다.   
+
+> 임계치 0.3 조정 이미지  (정밀도 , 재현율 분포 추이)
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/46bbdcfe-be8d-4cbe-ac43-9c90c58e02d7" width="800px">  
+
+> ROC-Curve   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5c085704-6dd5-465c-b54f-f92430736b82" width="800px">
 
 ## Total Result
 - ### ✨ 최종결론
