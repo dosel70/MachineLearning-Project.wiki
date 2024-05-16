@@ -85,7 +85,7 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 
 ## 2 Cycle
 > ### 차원 축소를 한 다음, 로지스틱 회귀 진행
-> lda 차원축소 후 로지스틱 회귀분석 진행 
+> lda 차원축소 후 로지스틱 회귀분석 진행 (**후에 로지스틱회귀에서 나온 permutation importance로 중요 Feature 선별해서 차원축소도 진행해보겠습니다.**)
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/ea11c331-20ee-4367-a64f-da8dc9e2595d" width="800px">    
 
 - lda 차원축소 후 로지스틱 회귀 결과 
