@@ -174,7 +174,7 @@
 
 - 로그 치환의 경우 기존 데이터의 타겟 데이터 분포가 큰 차이가 없기 때문에 따로 작업은 하지 않았습니다.   
 
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/502153ea-8ec5-44cc-b0c6-70b640c5a7ab' width="900px">  
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/2f07e586-9f0b-4d28-bf27-c848f25b693d' width="700px">  
 
 > ### 📌 Target data 분포 작업 후 회귀분석(PowerTransformer)과 기존 데이터 회귀분석  
 
