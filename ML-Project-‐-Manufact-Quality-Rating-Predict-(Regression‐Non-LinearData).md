@@ -34,7 +34,9 @@
 
 ## 데이터세트(csv파일 PNG) <ManuFact Quality Rating Predict>
 ## chapter1
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/502153ea-8ec5-44cc-b0c6-70b640c5a7ab' width="600px">
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/502153ea-8ec5-44cc-b0c6-70b640c5a7ab' width="600px">  
+
+[최종결론으로 이동](#Final-Chapter)
 
 ## 전처리 작업
 - ✏️ 결측치 및 중복된 데이터가 있는지 확인 후, 존재하지 않았기 때문에, 따로 작업하지 않았습니다.
@@ -199,6 +201,7 @@
 
 [처음으로 이동](#chapter1)
   
+## Final Chapter
 ### 📃 Total Score
 > 해당 제조 품질점수 예측 데이터에는 과적합이 존재하지 않습니다.
 
