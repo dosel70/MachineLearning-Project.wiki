@@ -183,7 +183,10 @@
 ### 💡 Target 데이터의 타겟 데이터에 PowerTransformer 작업 후 회귀모델들로 분석 결과 성능점수(R2 Score)가 1.00 값을 나오는 것을 알 수 있으며, 매우 성능이 좋게 나오는 것을 확인 할 수 있지만, 오히려 일반화 성능을 가지지 못한다고 볼 수 있습니다.  
 
 ## 6 Cycle  
-> ### 다중 공선성을 해소하지 않고 PCA 차원축소 기법으로 해당 데이터셋 회귀분석 실시  
+> ### 다중 공선성을 해소하지 않고 PCA 차원축소 기법으로 해당 데이터셋 회귀분석 실시    
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5352e5ce-cea0-4bb5-a1d6-9d555b2cf74d" width="700px"> 
+
 
 > #### PCA 차원축소 데이터프레임 생성    
 
