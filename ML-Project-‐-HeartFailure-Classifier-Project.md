@@ -214,7 +214,15 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/8425015f-c73c-4f8a-802f-ab96449388e8" width="800px">  
 
 - 훈련 결과  
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/811455c5-d465-4f56-aec2-2c45f9900700" width="800px">
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/811455c5-d465-4f56-aec2-2c45f9900700" width="800px">  
+
+
+
+- Feature 제거 전 lda 차원축소 후 로지스틱 회귀 결과 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/0f43825f-a49f-440f-b2d6-68ebca09a09c" width="800px">    
+
+- 분석 결과 (Feature 제거 후 차원축소 vs Feature 제거 전 차원 축소)  
+> Feature 3개 제거 후 차원축소를 한 결과, 기존 제거 하기 전 차원축소를 하였을 때와 성능이 똑같았습니다.  
 
 ## Total Result
 - ### ✨ 최종결론
