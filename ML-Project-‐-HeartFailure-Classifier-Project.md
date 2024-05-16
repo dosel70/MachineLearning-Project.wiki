@@ -45,7 +45,7 @@
 <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/54b8c5c4-f8aa-42bf-ae4f-bd5e5ab6da63' width="600px">  
 
 위 이미지와 같이 ST_Slope (ST 분절)가장 상관관계가 높았으며, 가장 상관관계가 낮은 Feature는 RestingECG (안정을 취했을 때, 심전도) 였습니다.   
-후에 OLS(최소제곱법)와 VIF 점수를 토대로 correlation과 비교하여 분석하겠습니다.    
+후에 성능이 좋게 나온 회귀모델에서 Feature들의 permution Importance를 산출해서 작업하겠습니다.   
 
 [4 Cycle 로 이동](#4-Cycle)
 
