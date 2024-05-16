@@ -5,7 +5,7 @@
 
   ### 📌 데이터 세트 주제 
   - 해당 지역의 수익, 방의 개수, 침실의 개수 등의 Feature들을 활용하여 주택 가격의 값을 회귀분석하여 예측합니다.
-  #### 📌 컬럼별 설명
+  #### 📌 Feature별 설명
   - Avg. Area Income : 해당 지역의 평균 수익
   - Avg. Area House Age : 해당 지역 내 각 주택의 평균 연식을 나타내는 특성을 나타내는 Feature
   - Avg. Area Number of Rooms : 주택의 평균 방 개수 
