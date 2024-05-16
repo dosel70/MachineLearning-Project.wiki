@@ -106,13 +106,15 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/da912431-a391-493c-96ce-1fdb7da3f35a" width="800px" style="margin-bottom: 30px">  
 
-- #### 🏆임계치를 낮춰서 재현율을 높여주는 것이 적합하다. (실제 심부전 환자를 정상으로 잘못분류하지 않게끔 하기 위해)
+- #### 🏆임계치를 낮춰서 재현율을 높여주는 것이 적합하다. (실제 심부전 환자를 정상으로 잘못분류하지 않게끔 하기 위해)  
+
+## 원본데이터 차원축소
 
 > **Threshold를 0.4로 낮추면 재현율(Recall)이 기존 0.8660에서 0.9072으로 증가하는 것을 볼 수 있습니다.**
 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e08ef1ae-ee08-4a22-8123-4add8e8b3a6b" width="800px" style="margin-bottom: 10px">    
 
-> **임계치에 따른 정밀도, 재현율 변화 추이 그래프  
+> **임계치에 따른 정밀도, 재현율 변화 추이 그래프**  
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/9f6d47a5-8d2e-42aa-b7e4-df6ecb8075a1" width="800px">
 
 > **ROC Curve** 이미지  
@@ -227,7 +229,9 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 - 임계치 조정 성능 지표  
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/4c459877-fe34-4c0d-855e-da1d30b78727" width="600px">   
 
-> Feature 제거 후 lda 차원축소 데이터의 임계치 분포를 보았을 때 임계치가 0.3일때 최적의 성능을 구할 수 있었습니다.   
+> Feature 제거 후 lda 차원축소 데이터의 임계치 분포를 보았을 때 임계치가 0.3일때 최적의 성능을 구할 수 있었습니다.  
+ 
+👉 [Feature 제거 하지 않고 lda 차원축소 임계치 표 보러가기](#원본데이터-차원축소)  
 
 > 임계치 0.3 조정 이미지  (정밀도 , 재현율 분포 추이)
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/46bbdcfe-be8d-4cbe-ac43-9c90c58e02d7" width="600px">  
