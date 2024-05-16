@@ -198,26 +198,3 @@
 
 > 가장 성능이 좋은 회귀모델은 RandomForestRegressor , GradientBoostingRegressor 입니다.  
 
-// ==UserScript==
-// @name         GitHub Wiki Custom Style
-// @namespace    http://tampermonkey.net/
-// @version      0.1
-// @description  Change GitHub Wiki right bar text size
-// @author       You
-// @match        https://github.com/*/*/wiki*
-// @grant        none
-// ==/UserScript==
-
-(function() {
-    'use strict';
-
-    // 텍스트 크기 조절
-    document.querySelectorAll('.wiki-rightbar .wiki-pages-box').forEach(function(elem) {
-        elem.style.fontSize = '12px'; // 원하는 사이즈로 변경
-    });
-
-    // 텍스트 숨기기
-    // document.querySelectorAll('.wiki-rightbar .wiki-pages-box').forEach(function(elem) {
-    //    elem.style.display = 'none';
-    // });
-})();
