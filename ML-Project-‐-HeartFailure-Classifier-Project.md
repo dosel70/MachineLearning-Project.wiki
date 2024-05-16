@@ -235,7 +235,14 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 > ROC-Curve   
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5c085704-6dd5-465c-b54f-f92430736b82" width="600px">
 
-> 결론적으로 Feature 3개를 제거 후 lda로 차원축소를 진행하였을 때 더 좋은 성능을 보여줍니다.   
+> 결론적으로 Feature 3개를 제거 후 lda로 차원축소를 진행하였을 때 더 좋은 성능을 보여줍니다.     
+
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/d9846724-8f6d-4f4c-9ad8-bf7e6d7dbbee" width="800px">   
+
+- 최종적으로 임계치를 0.3으로 설정한 Feature 제거 후 lda 차원축소 결과가 더 성능이 뛰어나므로, 해당 데이터에서 로지스틱회귀를 사용할 때에는,    
+
+
+- FastingBS, RestingBP, RestingECG 이 세개의 Feature 제거 후 lda 차원 축소를 해야 합니다.
 
 ## Total Result
 - ### ✨ 최종결론
