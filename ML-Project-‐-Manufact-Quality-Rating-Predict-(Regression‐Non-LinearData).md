@@ -185,12 +185,12 @@
 ## 6 Cycle  
 > ### 다중 공선성을 해소하지 않고 PCA 차원축소 기법으로 해당 데이터셋 회귀분석 실시    
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/5352e5ce-cea0-4bb5-a1d6-9d555b2cf74d" width="700px"> 
+<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/faf4f4e8-e735-49e3-973f-cca650957ee5' width="600px">    
 
 
 > #### PCA 차원축소 데이터프레임 생성    
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/7a9652c4-9674-45f8-a587-3fc22820f68a" width="600px">   
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/44edb91b-532a-40bd-85de-44a97711cd27" width="600px">   
  
 > 낮은 차원에서도 데이터 보존율이 높은 것을 확인 할 수 있습니다.  
 
