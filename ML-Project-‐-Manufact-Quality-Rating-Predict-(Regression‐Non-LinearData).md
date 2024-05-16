@@ -49,7 +49,7 @@
 ### 히스토그램  
 
 - 해당 데이터 특성상 품질평가 점수의 분포가 99~100 사이의 점수에 매우 많이 분포되어 있기 때문에, 이러한 분포가 나왔습니다.
-- 로그치환 , PowerTransformer 를 활용하여 분포 조정 시행  
+- 로그치환 , PowerTransformer(yeo-johnson) 를 활용하여 분포 조정 시행  
 - 5 Cycle에서 Target 데이터에 대한 분포를 조정하겠습니다. 
 [5 Cycle로 이동](#5-Cycle)
 
@@ -166,7 +166,7 @@
 - 원본 데이터 Target 데이터 분포 히스토그램
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c9eb842d-1d9c-480b-88ad-e8983f72252d" width="600px">  
 
-- Target 데이터 PowerTransformer 작업 후 분포 히스토그램
+- Target 데이터 PowerTransformer(yeo-johnson) 작업 후 분포 히스토그램
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/4f7fce61-54b9-48c5-956c-6882debeb776" width="600px">  
 
 - Target 데이터 로그 치환 작업 후 분포 히스토그램
