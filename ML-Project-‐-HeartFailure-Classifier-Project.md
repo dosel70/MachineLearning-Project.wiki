@@ -1,4 +1,4 @@
-# 📈 분류 분석 프로젝트  
+## # 📈 분류 분석 프로젝트  
 
 ## 심부전 질환 환자 예측 분류 분석 프로젝트
 <img src="https://newsimg-hams.hankookilbo.com/2022/11/15/74f4c2d2-141e-45c7-99c2-60b420954018.jpg">  
@@ -16,7 +16,7 @@
   - FastingBS : 빠른 혈압 환자
   - RestingECG : 휴식 시 혈압 심전도 타입
   - MaxHR : 최대 심박수
-  - ExerciseAngina : 협심증
+  - ExerciseAngina : 협심증# ## # ### ## # 
   - Oldpeak : 운동 시 심전도 기울기
   - ST_Slope : 운동으로 인한 심박수 증가율 기울기
   - HeartDisease : 심부전 질환 유무
