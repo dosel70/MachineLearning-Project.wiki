@@ -110,7 +110,10 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 
 > **Threshold를 0.4로 낮추면 재현율(Recall)이 기존 0.8660에서 0.9072으로 증가하는 것을 볼 수 있습니다.**
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e08ef1ae-ee08-4a22-8123-4add8e8b3a6b" width="800px" style="margin-bottom: 10px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e08ef1ae-ee08-4a22-8123-4add8e8b3a6b" width="800px" style="margin-bottom: 10px">    
+
+> **임계치에 따른 정밀도, 재현율 변화 추이 그래프  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/9f6d47a5-8d2e-42aa-b7e4-df6ecb8075a1" width="800px">
 
 > **ROC Curve** 이미지  
 
