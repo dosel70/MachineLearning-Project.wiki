@@ -130,28 +130,21 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 최종적으로 임계치를 0.4로 낮출 때 최적의 결과를 얻을 수 있었습니다.
 
 ## 4 Cycle
-> ### OLS(최소제곱법) & VIF(다중공선성 점수) 산출 & Feature 제거 및 보류 작업
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/261c6358-0960-4963-99da-c0b130a3be81" width="600px">   
+> ### Feature Importance - 
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/fb6bd4c1-6844-42f9-a50c-35e458def704" width="600px">   
 
-- OLS 분석 결과 RestingECG와 MaxHR의 P-Value 값이 다른 Feature들에 비해  높은 수치를 보였습니다. 
+- 로지스틱 회귀를 사용하였을 때, RestingECG,  FastingBS, Resting BP 등의 Feature의 중요도가 매우 낮은 것을 확인 할 수 있습니다.
   
-- 이는 해당 두개의 Feature가 심부전 질환 예측 하는 것에 대해 다른 독립변수들에 비해 영향력이 적다는 것을 의미합니다.
-- 다음으로 VIF 점수를 통해서 독립변수들의 다중공선성을 확인 해 보겠습니다.
-  
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/e6197084-6abf-4a13-a944-556e47609169" width="600px">  
+- 이는 해당 세 개의 Feature가 심부전 질환 예측 하는 것에 대해 다른 독립변수들에 비해 영향력이 적다는 것을 의미합니다.
+- 다음으로 해당 세개의 Feature 제거 후 분석을 실시 하겠습니다.  
 
-> 위의 이미지에서 RestingBP와 ,Age, MaxHR feature들의 다중공선성이 높은 것을 알 수 있습니다.
-> RestingBP 와 RestingECG 같은 경우 타겟데이터에 대한 correlation에서 낮은 영향을 보였기 때문에 해당 두개의 Feature를 제거하도록 하겠습니다.  
-[독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)
-> 해당 두개의 Feature 제거 후 OLS 분석 이미지를 보여드리겠습니다.
+> FastingBP, RestingBP 와 RestingECG 같은 경우 타겟데이터에 대한 correlation에서 낮은 영향을 보였기 때문에 해당 세개의 Feature를 제거하도록 하겠습니다.   
 
- <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/0905a58b-ee09-4f76-bc2f-81e1c1a5c2a6" width="600px">  
-
- ### 📌 Feature 제거 후 OLS 분석 결과
- <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/57ec70ad-3b12-4640-8d33-083cbd2311b8" width="600px">  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/baa2858b-484e-4053-b041-7674e181cb3f" width="600px">  
  
- > OLS 회귀분석 결과 나머지 Feature들의 p-value 값이 안정적으로 된 것을 볼 수 있습니다. 
+[독립변수와 종속변수들의 상관관계 확인](#correlation-종속변수와의-상관관계-분석)  
 
+> 다음 사이클에서는 Feature 제거 후 다시 로지스틱 회귀를 진행하도록 하겠습니다.
 
 ## 5 Cycle  
 > ### Feature 제거 후 로지스틱 회귀 분석 및 과적합 확인
@@ -162,7 +155,7 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 #### Feature 제거 전 과적합 분석 시각화 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/966036c7-bbdd-4ed9-9921-b641ee5d7214" width="700px">   
 
-> 📌 다중공선성 문제가 있었던 Feature들을 제거 후 pytorch로 과적합을 분석하였습니다.  
+> 📌 로지스틱 회귀에서 중요도가 없었던 Feature들을 제거 후 pytorch로 과적합을 분석하였습니다.  
 
 > 그 결과 이전 Feature 제거 전 보다 train data와 validation data 와의 손실값 차이가 더 줄었으며, 과적합을 더 해소 할 수 있었습니다.
 
@@ -178,11 +171,11 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 
 
 ### 📃 5 Cycle Result  
-> 해당 데이터세트에서 다중 공선성을 해소하기 위해  Feature 2개를 제거하여도, 과적합 문제는 발생하지 않습니다.  
+> 해당 데이터세트에서 Feature 중요도 확인 후 Feature 3개를 제거하여도, 과적합 문제는 발생하지 않습니다.  
   
-> 정확도 측면에서, 차원축소를 했을 때와 차원축소를 하지 않고 다중공선성 제거 한 데이터와 점수가 동일하였고, F1 Score에서는 다중공선성을 제거한 데이터가 가장 점수가 높았씁니다.
+> 정확도 측면에서, 차원축소를 했을 때와 차원축소를 하지 않고 Feature를 제거 한 데이터와 점수가 동일하였고, F1 Score에서는 Feature들을 제거한 데이터가 가장 점수가 높았씁니다.
 
-> 다음으로는 다중공선성 제거 한 데이터를 기반으로, 다른 분류모델들과 성능을 비교해보겠습니다. 
+> 다음으로는 Feature를 제거 한 데이터를 기반으로, 다른 분류모델들과 성능을 비교해보겠습니다. 
 
 ## 6 Cycle
 > ### 로지스틱회귀 성능과  다른 분류모델들의 성능 비교    
@@ -192,12 +185,12 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/b4b582f0-99ee-4eee-b6b0-376a3b492eff" width="800px">
 
 ### 📃 6 Cycle Result
-> 📌 다중공선성으로 보이는 Feature 제거 후 데이터에서 다른 분류모델들의 성능을 분석하여 시각화 한 결과 RandomForest, Lgbm 같은 분류모델들의 성능이 높았지만, 
+> 📌 Feature 제거 후 데이터에서 다른 분류모델들의 성능을 분석하여 시각화 한 결과 RandomForest, Lgbm 같은 분류모델들의 성능이 높았지만, 
   로지스틱 회귀분석 역시 성능이 높게 나왔으므로, 임계치를 낮춘 뒤 재현율을 높혀주어서 성능을 업그레이드 시키도록 하겠습니다.
 
 
 ## 7 Cycle 
-> ### 다중공선성 Feature를 제거한 데이터의 임계치 조정 후 성능 및 시각화 
+> ### Feature를 제거한 데이터의 임계치 조정 후 성능 및 시각화 
 
 - Threshold(임계치)에 따른 성능 점수 시각화 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/442d5a67-42ae-4843-9d49-9ff4aa03d0ce" width="800px">
@@ -214,9 +207,18 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 - ROC curve 시각화 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/95a262ae-a477-4571-b620-e02c537f2a8d" width="800px">   
 
+## 8 Cycle 
+> ### Feature 제거 후 차원축소 재 시행     
+
+- 아래 이미지는 로지스틱회귀를 사용하였을 때, 중요하지 않은 Feature 제거 한 데이터에서 lda 차원축소를 하였습니다.  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/8425015f-c73c-4f8a-802f-ab96449388e8" width="800px">  
+
+- 훈련 결과  
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/811455c5-d465-4f56-aec2-2c45f9900700" width="800px">
+
 ## Total Result
 - ### ✨ 최종결론
-- 다중공선성을 해소하기 위해 Feature를 제거한 데이터셋과 기존 데이터셋과, 차원축소한 데이터셋의 로지스틱회귀분석 성능을 비교한 결과 큰 변화폭은 없었으며, 모두 성능이 좋았던 것을 알 수 있었습니다.   
+- 로지스틱 회귀로 순열 중요도 Feature를 제거한 데이터셋과 기존 데이터셋과, 차원축소한 데이터셋의 로지스틱회귀분석 성능을 비교한 결과 큰 변화폭은 없었으며, 모두 성능이 좋았던 것을 알 수 있었습니다.   
 - 과적합의 문제도 하이퍼파라미터 튜닝을 통해 방지 할 수 있었습니다.  
 
 [맨위로 이동](#심부전-질환-환자-예측-분류-분석-프로젝트)
