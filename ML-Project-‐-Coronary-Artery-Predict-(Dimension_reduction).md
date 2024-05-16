@@ -78,7 +78,7 @@
 
 
 ## 3 Cycle
-> ### lda 차원축소  Logistic Regression 으로 분석한 데이터의 임계치(Threshold) 조절 시행
+> ### lda 차원축소  RandomForest Classifier 으로 분석한 데이터의 임계치(Threshold) 조절 시행
 >  오차행렬 정리 
 
 <img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/1adb56c9-4a3f-4c54-b2f6-c7d7506e513c" width="800px" style="margin-bottom: 30px">  
