@@ -189,7 +189,7 @@ Train Data loss: 0.4127 , Test Data loss: 0.4088
 
 - #### Accuracy Score & F1 Score 시각화
 
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/b4b582f0-99ee-4eee-b6b0-376a3b492eff" width="600px">
+<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/b4b582f0-99ee-4eee-b6b0-376a3b492eff" width="800px">
 
 ### 📃 6 Cycle Result
 > 📌 다중공선성으로 보이는 Feature 제거 후 데이터에서 다른 분류모델들의 성능을 분석하여 시각화 한 결과 RandomForest, Lgbm 같은 분류모델들의 성능이 높았지만, 
