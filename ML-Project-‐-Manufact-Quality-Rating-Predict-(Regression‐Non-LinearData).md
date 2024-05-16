@@ -182,25 +182,6 @@
 ### 📃 5 Cycle Result
 ### 💡 Target 데이터의 타겟 데이터에 PowerTransformer 작업 후 회귀모델들로 분석 결과 성능점수(R2 Score)가 1.00 값을 나오는 것을 알 수 있으며, 매우 성능이 좋게 나오는 것을 확인 할 수 있지만, 오히려 일반화 성능을 가지지 못한다고 볼 수 있습니다.  
 
-## 6 Cycle  
-> ### 다중 공선성을 해소하지 않고 PCA 차원축소 기법으로 해당 데이터셋 회귀분석 실시    
-
-<img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/faf4f4e8-e735-49e3-973f-cca650957ee5' width="600px">    
-
-
-> #### PCA 차원축소 데이터프레임 생성    
-
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/44edb91b-532a-40bd-85de-44a97711cd27" width="600px">   
- 
-> 낮은 차원에서도 데이터 보존율이 높은 것을 확인 할 수 있습니다.  
-
-> #### PCA 차원축소 (2차원으로 축소)  
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/c2323880-3add-47e3-8e60-85375ba6cca8" width="600px">  
-
-> #### 차원축소 데이터 vs 다중공선성 Feature 제거 데이터 시각화   
-<img src="https://github.com/dosel70/MachineLearning-Project/assets/143694489/22907a1e-9738-42be-accf-3a6a5bfcf487" width="900px">  
-
->####  Random Forest 회귀모델로 다중공선성 제거 Feature 데이터와 PCA 차원축소 데이터와 성능을 비교하였을 때 차원축소 를 했을 경우에도 성능이 크게 낮아지지 않는 것을 확인 할 수 있습니다.  
 
 [처음으로 이동](#chapter1)
   
