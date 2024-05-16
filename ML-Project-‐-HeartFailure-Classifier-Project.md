@@ -58,7 +58,7 @@
   <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/41204183-6357-400a-94d8-09582051d408' width="800px" style="margin-bottom:10px">  
    
 
-> Pytorch로 검증데이터와 테스트데이터와의 loss 값을 비교해보았을 때
+> Pytorch로 훈련데이터와 검증데이터와의 loss 값을 비교해보았을 때
 둘 다 큰 차이가 발생하지 않았으므로, 해당 데이터는 과적합이 발생하지 않았음을 알 수 있습니다.  
 
 Train Data loss: 0.4127 , Test Data loss: 0.4088
