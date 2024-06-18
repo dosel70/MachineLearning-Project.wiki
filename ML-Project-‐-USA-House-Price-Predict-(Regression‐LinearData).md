@@ -66,7 +66,8 @@
   <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/39fe4ebc-1efb-43ec-8d78-4fbae263b9f1' width="800px" style="margin-bottom:10px">
 
 - #### 💡 Polynomial Regression Distribution (다항회귀모델에서 최적의 항 차수를 찾기)
-  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/8b0b7ae4-3757-4ad3-8296-08e807045905' width="1000px" style="margin-bottom: 10px">  
+  <img src='https://github.com/dosel70/MachineLearning-Project/assets/143694489/8b0b7ae4-3757-4ad3-8296-08e807045905' width="1000px" style="margin-bottom: 10px">    
+
   > 다항회귀로 분석을 할때에는 해당 데이터에서는 항 차수가 2차항에서 3차항으로 설정할때 가장 성능이 높게 나왔습니다.
 
 - #### 💡 Total Regressor's R2 Score (전체 회귀모델 성능 분석 (다항회귀 제외))
